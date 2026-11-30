@@ -1,0 +1,26 @@
+/* ==========================================================================
+   06 – Tooltip
+   Floating hover readout shared by every interactive chart.
+   ========================================================================== */
+
+.tooltip {
+  position: absolute;
+  z-index: var(--z-tooltip);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .06s ease;
+  background: var(--surface);
+  color: var(--ink);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  padding: 8px 12px;
+  font: 500 var(--fs-tooltip)/1.35 var(--font-heading);
+}
+
+.tooltip strong {
+  font-weight: 700;
+}
+
+.tooltip span {
+  color: var(--muted);
+}

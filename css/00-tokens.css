@@ -1,0 +1,93 @@
+/* ==========================================================================
+   00 – Tokens
+   Single source of truth for colours, borders, shadows, fonts and layout.
+   ========================================================================== */
+
+:root {
+  /* --- Base --- */
+  --bg:        #FFFDF5;
+  --surface:   #FFFFFF;
+  --ink:       #000000;
+  --text:      #000000;
+  --muted:     #4A4A4A;
+
+  /* --- UI Accents --- */
+  --accent:      #FF6B6B;
+  --accent-soft: #FFD23F;
+  --focus:       #74B9FF;
+  --backdrop:    rgba(0, 0, 0, .55);
+
+  /* --- Pop Palette --- */
+  --pop-yellow:   #FFD23F;
+  --pop-coral:    #FF6B6B;
+  --pop-blue:     #74B9FF;
+  --pop-green:    #88D498;
+  --pop-orange:   #FFA552;
+  --pop-lavender: #B8A9FA;
+
+  /* --- Chart Neutrals & Grid --- */
+  --neutral-mid:   #B9B4A5;
+  --neutral-light: #E8E3D3;
+  --grid:          #D8D2BF;
+
+  /* --- Borders & Hard Shadows --- */
+  --border-w:      3px;
+  --border-w-thin: 2px;
+  --border:        var(--border-w) solid var(--ink);
+  --border-thin:   var(--border-w-thin) solid var(--ink);
+  --chart-stroke:  1.5px;
+
+  --shadow-offset: 5px;
+  --shadow-sm:     3px 3px 0 0 var(--ink);
+  --shadow:        5px 5px 0 0 var(--ink);
+  --shadow-lg:     8px 8px 0 0 var(--ink);
+
+  /* --- Typography --- */
+  --font-display: "Syne", system-ui, sans-serif;
+  --font-heading: "Space Grotesk", system-ui, sans-serif;
+  --font-body:    "Inter", system-ui, sans-serif;
+  --font-mono:    "Space Mono", ui-monospace, monospace;
+
+  --fs-title:   1.25rem;
+  --fs-lede:    .95rem;
+  --fs-legend:  .82rem;
+  --fs-tick:    .74rem;
+  --fs-value:   1.2rem;
+  --fs-tooltip: .8rem;
+  --fs-source:  .76rem;
+
+  /* Rendered pixel sizes inside stage SVGs; chart-fonts.js exposes --k */
+  --fs-chart-label: 15px;
+  --fs-chart-value: 13px;
+  --fs-chart-small: 12px;
+  --fs-chart-tiny:  11px;
+
+  /* --- Spacing --- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 48px;
+
+  /* --- Radii (sharp corners everywhere) --- */
+  --radius-xs:   0px;
+  --radius-sm:   0px;
+  --radius-md:   0px;
+  --radius-lg:   0px;
+  --radius-xl:   0px;
+  --radius-pill: 0px;
+
+  /* --- Layout Chrome --- */
+  --island-height: 46px;
+  --island-gap:    12px;
+  --sidebar-width: 260px;
+  --screen-pad:    16px;
+  --screen-chrome: 32px;
+  --stage-max-h:   calc(100svh - 2 * var(--screen-pad) - var(--shadow-offset));
+  --stage-ratio:   4 / 3;
+
+  --z-header:  20;
+  --z-overlay: 100;
+  --z-tooltip: 200;
+}

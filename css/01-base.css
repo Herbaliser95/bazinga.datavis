@@ -1,0 +1,59 @@
+/* ==========================================================================
+   01 – Base
+   Reset, document defaults, headings, links and accessibility states.
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+  border-radius: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1rem/1.55 var(--font-body);
+}
+
+body.is-scroll-locked { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
+
+a {
+  color: var(--ink);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  background: var(--pop-yellow);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--focus);
+}
+
+h1, h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--ink);
+  text-transform: uppercase;
+  line-height: 1.05;
+  letter-spacing: -.01em;
+  margin: 0;
+}
+
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.15;
+  margin: 0;
+}

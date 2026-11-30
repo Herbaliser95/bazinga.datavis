@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resources – Team Mazinga</title>
+  <meta name="description" content="Data sources, raw CSV datasets, Python processing scripts and libraries used in the project.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/00-tokens.css">
+  <link rel="stylesheet" href="css/01-base.css">
+  <link rel="stylesheet" href="css/02-layout.css">
+  <link rel="stylesheet" href="css/09-site-header.css">
+  <link rel="stylesheet" href="css/10-site-footer.css">
+  <link rel="stylesheet" href="css/13-resources.css">
+</head>
+<body data-section="resources">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main-content" class="page-wrap">
+    <header class="resources-head">
+      <h1>Resources</h1>
+      <p>Data sources, raw CSV datasets, Python processing scripts and libraries used across the project.</p>
+    </header>
+
+    <section class="res-section" aria-labelledby="res-sources">
+      <h2 id="res-sources">Data sources</h2>
+      <div class="res-table-wrap">
+        <table class="res-table">
+          <thead>
+            <tr>
+              <th>Dataset</th>
+              <th>Description</th>
+              <th>Source link</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>PC Part Dataset</strong></td>
+              <td>PcPartPicker scraper with component names, prices and detailed specs by category.</td>
+              <td><a href="https://github.com/docyx/pc-part-dataset" target="_blank" rel="noopener">github.com/docyx/pc-part-dataset</a></td>
+            </tr>
+            <tr>
+              <td><strong>Median income after tax (LIS)</strong></td>
+              <td>Median disposable income by country over time (Our World in Data).</td>
+              <td><a href="https://ourworldindata.org/grapher/median-income-after-tax-lis" target="_blank" rel="noopener">ourworldindata.org/grapher/median-income-after-tax-lis</a></td>
+            </tr>
+            <tr>
+              <td><strong>Consumer price index</strong></td>
+              <td>Cost of living index by country over time since 1960 (Our World in Data).</td>
+              <td><a href="https://ourworldindata.org/grapher/consumer-price-index?time=1960..latest" target="_blank" rel="noopener">ourworldindata.org/grapher/consumer-price-index</a></td>
+            </tr>
+            <tr>
+              <td><strong>Employment-to-population ratio</strong></td>
+              <td>Employment rate by country over time (Our World in Data).</td>
+              <td><a href="https://ourworldindata.org/grapher/employment-to-population-ratio" target="_blank" rel="noopener">ourworldindata.org/grapher/employment-to-population-ratio</a></td>
+            </tr>
+            <tr>
+              <td><strong>Global rare earth element occurrence database</strong></td>
+              <td>Global distribution of rare earth element deposits and occurrences (USGS).</td>
+              <td><a href="https://www.usgs.gov/data/global-rare-earth-element-occurrence-database" target="_blank" rel="noopener">usgs.gov/data/global-rare-earth-element-occurrence-database</a></td>
+            </tr>
+            <tr>
+              <td><strong>AI companies</strong></td>
+              <td>Spending, revenue and budget figures for AI companies (Epoch AI).</td>
+              <td><a href="https://epoch.ai/data/ai-companies?view=graph&amp;tab=revenue" target="_blank" rel="noopener">epoch.ai/data/ai-companies</a></td>
+            </tr>
+            <tr>
+              <td><strong>AI chip component cost shares</strong></td>
+              <td>Cost breakdown across AI chip components by quarter (Epoch AI).</td>
+              <td><a href="https://epoch.ai/data-insights/ai-chip-component-cost-shares" target="_blank" rel="noopener">epoch.ai/data-insights/ai-chip-component-cost-shares</a></td>
+            </tr>
+            <tr>
+              <td><strong>AI chip owners</strong></td>
+              <td>Compute capacity owned by each company in H100 equivalents (Epoch AI).</td>
+              <td><a href="https://epoch.ai/data/ai-chip-owners?view=graph&amp;tab=h100_equivalents" target="_blank" rel="noopener">epoch.ai/data/ai-chip-owners</a></td>
+            </tr>
+            <tr>
+              <td><strong>Share of AI job postings</strong></td>
+              <td>Percentage of job postings requiring AI skills by country (Our World in Data).</td>
+              <td><a href="https://ourworldindata.org/grapher/share-artificial-intelligence-job-postings?tab=map" target="_blank" rel="noopener">ourworldindata.org/grapher/share-artificial-intelligence-job-postings</a></td>
+            </tr>
+            <tr>
+              <td><strong>Cumulative large-scale AI systems by country</strong></td>
+              <td>Cumulative count of notable large-scale AI models per country (Our World in Data).</td>
+              <td><a href="https://ourworldindata.org/grapher/cumulative-number-of-large-scale-ai-systems-by-country?tab=discrete-bar" target="_blank" rel="noopener">ourworldindata.org/grapher/cumulative-number-of-large-scale-ai-systems-by-country</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="res-section" aria-labelledby="res-datasets">
+      <h2 id="res-datasets">Datasets (CSV)</h2>
+      <div class="res-table-wrap">
+        <table class="res-table">
+          <thead>
+            <tr>
+              <th>File</th>
+              <th>Size</th>
+              <th>Download</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>Global_REE_occurrence_database.csv</code></td><td>1.4 MB</td><td><a href="data/csv/Global_REE_occurrence_database.csv" download>Download CSV</a></td></tr>
+            <tr><td><code>Global_REE_occurrence_nonspatial_table.csv</code></td><td>219 KB</td><td><a href="data/csv/Global_REE_occurrence_nonspatial_table.csv" download>Download CSV</a></td></tr>
+            <tr><td><code>Global_REE_occurrence_references.csv</code></td><td>444 KB</td><td><a href="data/csv/Global_REE_occurrence_references.csv" download>Download CSV</a></td></tr>
+            <tr><td><code>ai-chip-owners.csv</code></td><td>141 KB</td><td><a href="data/csv/ai-chip-owners.csv" download>Download CSV</a></td></tr>
+            <tr><td><code>ai-companies-budget.csv</code></td><td>3 KB</td><td><a href="data/csv/ai-companies-budget.csv" download>Download CSV</a></td></tr>
+            <tr><td><code>ai-job-postings.csv</code></td><td>6 KB</td><td><a href="data/csv/ai-job-postings.csv" download>Download CSV</a></td></tr>
+            <tr><td><code>average-salary.csv</code></td><td>28 KB</td><td><a href="data/csv/average-salary.csv" download>Download CSV</a></td></tr>
+            <tr><td><code>cost-of-living.csv</code></td><td>253 KB</td><td><a href="data/csv/cost-of-living.csv" download>Download CSV</a></td></tr>
+            <tr><td><code>employment_rate.csv</code></td><td>184 KB</td><td><a href="data/csv/employment_rate.csv" download>Download CSV</a></td></tr>
+            <tr><td><code>large-scale-ai-per-country.csv</code></td><td>3 KB</td><td><a href="data/csv/large-scale-ai-per-country.csv" download>Download CSV</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="res-section" aria-labelledby="res-scripts">
+      <h2 id="res-scripts">Processing scripts</h2>
+      <div class="res-table-wrap">
+        <table class="res-table">
+          <thead>
+            <tr>
+              <th>Script</th>
+              <th>Output produced</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>data/csv/python/ai_budget.py</code></td>
+              <td>Generates <code>data/processed/ai-companies-budget.js</code> from AI companies budget records.</td>
+            </tr>
+            <tr>
+              <td><code>data/csv/python/ai_job.py</code></td>
+              <td>Generates <code>data/processed/ai_job_postings.js</code> with AI job posting shares by country and year.</td>
+            </tr>
+            <tr>
+              <td><code>data/csv/python/employment_rate.py</code></td>
+              <td>Generates <code>data/processed/employment_rate.js</code> with country and regional employment ratios.</td>
+            </tr>
+            <tr>
+              <td><code>data/csv/python/large_scale.py</code></td>
+              <td>Generates <code>data/processed/large-scale-ai-per-country.js</code> with cumulative AI system counts.</td>
+            </tr>
+            <tr>
+              <td><code>data/csv/python/rare_earth.py</code></td>
+              <td>Merges spatial and non-spatial REE tables, deduplicates records and exports <code>data/processed/rare_earth/*.js</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="res-section" aria-labelledby="res-tools">
+      <h2 id="res-tools">Tools &amp; libraries</h2>
+      <ul class="res-list">
+        <li><strong>D3.js v3</strong> (<code>lib/d3.v3.min.js</code>) — Local visualization library powering all interactive charts without external build steps.</li>
+        <li><strong>Syne, Space Grotesk, Inter &amp; Space Mono</strong> (Google Fonts) — Display, UI/heading, body and monospace typefaces used across the site and SVG charts.</li>
+      </ul>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/site-config.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/island.js"></script>
+</body>
+</html>

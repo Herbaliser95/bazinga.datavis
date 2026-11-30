@@ -1,0 +1,31 @@
+/* ==========================================================================
+   Chart – 100% Stacked bars (sb-)
+   Styles for the rare earth deposits share chart.
+   ========================================================================== */
+
+.sb-label {
+  font: 600 calc(var(--fs-chart-label) / var(--k, 1)) var(--font-heading);
+  fill: var(--ink);
+}
+
+.sb-total {
+  font: 400 calc(var(--fs-chart-small) / var(--k, 1)) var(--font-mono);
+  fill: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sb-seg {
+  stroke: var(--ink);
+  stroke-width: var(--chart-stroke);
+  vector-effect: non-scaling-stroke;
+}
+
+.sb-segwrap { transition: opacity .15s ease; }
+.sb-segwrap.is-dimmed { opacity: .2; }
+
+.sb-seg-label {
+  font: 700 calc(var(--fs-chart-tiny) / var(--k, 1)) var(--font-mono);
+  fill: var(--ink);
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}

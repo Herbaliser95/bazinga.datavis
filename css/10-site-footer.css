@@ -1,0 +1,65 @@
+/* ==========================================================================
+   10 – Site Footer
+   ========================================================================== */
+
+#site-footer {
+  min-height: 150px;
+  background: var(--pop-yellow);
+  color: var(--ink);
+  border-top: 4px solid var(--ink);
+  margin-top: 40px;
+}
+
+.site-footer__inner {
+  width: min(1040px, 100% - 40px);
+  margin-inline: auto;
+  padding: var(--space-6) 0;
+}
+
+.site-footer__copy {
+  margin: 0 0 var(--space-5);
+  font: 700 .95rem var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  color: var(--ink);
+}
+
+.site-footer__students {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-4) 0 0;
+  border-top: var(--border-thin);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+  font-size: .88rem;
+}
+
+.site-footer__students li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.site-footer__students strong {
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+.site-footer__students span {
+  color: var(--ink);
+  font: 400 .8rem var(--font-mono);
+}
+
+@media (max-width: 900px) {
+  .site-footer__students {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .site-footer__students {
+    grid-template-columns: 1fr;
+  }
+}

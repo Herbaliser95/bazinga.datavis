@@ -1,0 +1,11 @@
+/* ==========================================================================
+   02 – Layout
+   Shared page containers.
+   ========================================================================== */
+
+.page-wrap {
+  width: min(1040px, 100% - 40px);
+  margin-inline: auto;
+  padding-top: calc(var(--island-height) + var(--island-gap) * 2 + 24px);
+  padding-bottom: 64px;
+}
