@@ -1,0 +1,20 @@
+/* ==========================================================================
+   Chart – Waffle
+   Styles specific to the chip component cost waffle chart.
+   ========================================================================== */
+
+.wf-cell {
+  stroke: var(--ink);
+  stroke-width: var(--chart-stroke);
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+  transition: fill .18s ease, opacity .12s ease, transform .1s ease, filter .1s ease;
+}
+
+.wf-cell.is-dimmed {
+  opacity: .25;
+}
+
+.wf-cell.is-group {
+  stroke-width: 2.2px;
+}

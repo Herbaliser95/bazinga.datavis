@@ -1,0 +1,114 @@
+/* ==========================================================================
+   14 – Story
+   Scroll-snap, alternating columns, screen reveal and chapter indicator.
+   ========================================================================== */
+
+html.has-snap {
+  scroll-padding-top: 0px;
+}
+
+@media (min-width: 1121px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  html.has-snap {
+    scroll-snap-type: y proximity;
+  }
+
+  .has-snap .screen,
+  .has-snap #site-footer {
+    scroll-snap-align: start;
+  }
+
+  .has-snap .screen:not(.screen--intro) {
+    min-height: 100svh;
+    padding-block: var(--screen-pad);
+  }
+}
+
+/* --- Alternating layout on desktop --- */
+@media (min-width: 1121px) {
+  .screen--flip {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 410px);
+  }
+
+  .screen--flip .chart-stage {
+    order: -1;
+  }
+}
+
+/* --- Reveal transition --- */
+@media (prefers-reduced-motion: no-preference) {
+  .has-snap .screen .screen__text,
+  .has-snap .screen .chart-stage,
+  .has-snap .screen .intro-box {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity .35s ease, transform .35s ease;
+  }
+
+  .has-snap .screen.is-visible .screen__text,
+  .has-snap .screen.is-visible .chart-stage,
+  .has-snap .screen.is-visible .intro-box {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --- Left chapter indicator (sharp squares) --- */
+.story-nav {
+  position: fixed;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: var(--z-header);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.story-nav a {
+  position: relative;
+  width: 13px;
+  height: 13px;
+  background: var(--surface);
+  border: var(--border-thin);
+  display: block;
+  transition: transform .1s ease, background .1s ease, box-shadow .1s ease;
+}
+
+.story-nav a:hover {
+  background: var(--pop-yellow);
+  transform: translate(-1px, -1px);
+  box-shadow: 2px 2px 0 0 var(--ink);
+}
+
+.story-nav a[aria-current="true"] {
+  background: var(--accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.story-nav__tip {
+  position: absolute;
+  left: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  background: var(--surface);
+  color: var(--ink);
+  border: var(--border-thin);
+  box-shadow: var(--shadow-sm);
+  font: 700 .75rem var(--font-heading);
+  padding: 4px 8px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .1s ease;
+}
+
+.story-nav a:hover .story-nav__tip,
+.story-nav a:focus-visible .story-nav__tip {
+  opacity: 1;
+}
+
+@media (max-width: 1120px) {
+  .story-nav {
+    display: none;
+  }
+}

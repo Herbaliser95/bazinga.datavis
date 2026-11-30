@@ -1,0 +1,43 @@
+/* ==========================================================================
+   08 – Charts shared
+   Common SVG text defaults, D3 axes, grid lines, hover lift and --k scale.
+   ========================================================================== */
+
+svg text {
+  font-family: var(--font-heading);
+  fill: var(--ink);
+}
+
+.axis text {
+  font-family: var(--font-mono);
+  font-size: calc(var(--fs-chart-small) / var(--k, 1));
+  fill: var(--ink);
+}
+
+.axis path,
+.axis line {
+  stroke: var(--ink);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.axis path { fill: none; }
+
+.grid line {
+  stroke: var(--grid);
+  stroke-dasharray: 3 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.grid path { display: none; }
+
+/* Shared neubrutalist hover lift for chart elements */
+.chart-hover {
+  transition: transform .1s ease, filter .1s ease;
+  transform-box: fill-box;
+}
+
+.chart-hover:hover {
+  transform: translate(calc(-2px / var(--k, 1)), calc(-2px / var(--k, 1)));
+  filter: drop-shadow(calc(3px / var(--k, 1)) calc(3px / var(--k, 1)) 0 var(--ink));
+}

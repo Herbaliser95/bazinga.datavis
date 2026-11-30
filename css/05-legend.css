@@ -1,0 +1,84 @@
+/* ==========================================================================
+   05 – Legend
+   Shared colour keys for inline cards and overlay headers.
+   ========================================================================== */
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 6px 0 0;
+  font: 700 var(--fs-legend) var(--font-heading);
+  color: var(--ink);
+}
+
+.legend__key {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 2px 6px;
+  border: 2px solid transparent;
+  transition: opacity .12s ease, background .1s ease, border-color .1s ease;
+}
+
+.legend__key i {
+  width: 14px;
+  height: 14px;
+  border: var(--border-thin);
+  display: inline-block;
+  flex: none;
+}
+
+.legend__key.is-highlighted {
+  background: var(--pop-yellow);
+  border-color: var(--ink);
+}
+
+.legend__key.is-dimmed {
+  opacity: .35;
+}
+
+/* Interactive vertical legend used by the 100% stacked bar chart */
+.legend--stacked {
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+  margin-top: 0;
+}
+
+.legend--stacked .legend__key {
+  gap: var(--space-2);
+  padding: 4px 8px;
+  border: var(--border-thin);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  font: 700 var(--fs-legend) var(--font-heading);
+  color: var(--ink);
+  text-align: left;
+  transition: transform .1s ease, box-shadow .1s ease, opacity .12s ease, background .1s ease;
+}
+
+.legend--stacked .legend__key em {
+  font: 400 .78rem var(--font-mono);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.legend--stacked .legend__key:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 0 var(--ink);
+}
+
+.legend--stacked .legend__key:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.legend--stacked .legend__key.is-pinned {
+  background: var(--pop-yellow);
+}
+
+.legend--stacked .legend__key.is-dimmed {
+  opacity: .4;
+}

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en" class="has-snap">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assignment 1: Comparing Categories – Team Mazinga</title>
+  <meta name="description" content="From rock to chip, who builds AI, and what it means for work.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/00-tokens.css">
+  <link rel="stylesheet" href="css/01-base.css">
+  <link rel="stylesheet" href="css/02-layout.css">
+  <link rel="stylesheet" href="css/03-screen.css">
+  <link rel="stylesheet" href="css/04-controls.css">
+  <link rel="stylesheet" href="css/05-legend.css">
+  <link rel="stylesheet" href="css/06-tooltip.css">
+  <link rel="stylesheet" href="css/07-overlay.css">
+  <link rel="stylesheet" href="css/08-charts-shared.css">
+  <link rel="stylesheet" href="css/09-site-header.css">
+  <link rel="stylesheet" href="css/10-site-footer.css">
+  <link rel="stylesheet" href="css/11-assignments-layout.css">
+  <link rel="stylesheet" href="css/14-story.css">
+  <link rel="stylesheet" href="css/charts/waffle.css">
+  <link rel="stylesheet" href="css/charts/heatmap.css">
+  <link rel="stylesheet" href="css/charts/bars.css">
+  <link rel="stylesheet" href="css/charts/stacked.css">
+  <link rel="stylesheet" href="css/charts/grouped.css">
+</head>
+<body data-section="assignments" data-page="1">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div id="site-header"></div>
+
+  <div class="assignments-shell">
+    <main id="main-content" class="assignments-content">
+
+      <!-- Screen 1: Intro -->
+      <section class="screen screen--intro" id="intro" data-chapter="0" data-chapter-title="Introduction">
+        <div class="intro-box">
+          <p class="kicker">Assignment 1 · Comparing Categories</p>
+          <h1>Who builds AI, what it costs, and who gets the jobs</h1>
+          <p class="subtitle">A three-chapter story following the AI supply chain from rare earth minerals to chip costs, model builders and the labour market.</p>
+          <p>Since 2022, training and running AI models has become an industrial activity. It starts with raw minerals, turns into chips dominated by memory costs, concentrates in a handful of countries building large-scale systems, and reshapes what employers ask of workers.</p>
+          <p>Every chart is interactive: hover for exact values, scrub the sliders across time, or open the full view to inspect every country in the data.</p>
+          <a class="btn btn--hero" href="#rare-earth">Start the story</a>
+        </div>
+      </section>
+
+      <!-- Screen 2: Chapter 1 · Rare earth deposits -->
+      <section class="screen" id="rare-earth" data-chart="stacked" data-chapter="1" data-chapter-title="From rock to chip">
+        <div class="screen__text">
+          <p class="kicker">1 · From rock to chip</p>
+          <h2>Australia and China record the most rare earth occurrences, but of very different types</h2>
+          <p class="lede">Share of rare earth occurrences by deposit type across the 10 countries with the most records. Click a deposit type to sort countries by its share.</p>
+          <div id="stacked-legend" class="legend legend--stacked" role="group" aria-label="Deposit types"></div>
+          <p class="source">Source: Global rare earth element occurrence database (USGS)</p>
+        </div>
+        <figure class="chart-stage">
+          <svg id="stacked-chart" viewBox="0 0 640 480" role="img" aria-label="100% stacked bar chart: share of rare earth occurrences by deposit type, in the 10 countries with the most records"></svg>
+        </figure>
+      </section>
+
+      <!-- Screen 3: Chapter 1 · Chip costs -->
+      <section class="screen screen--flip" id="chip-costs" data-chart="waffle" data-chapter="1" data-chapter-title="From rock to chip">
+        <div class="screen__text">
+          <p class="kicker">1 · From rock to chip</p>
+          <h2>Memory now makes up 63% of an AI chip's component cost, up from 52% in early 2024</h2>
+          <p class="lede">Estimated share of AI chip component spending across quarters. Move the slider or click a quarter to inspect each breakdown.</p>
+          <div id="legend" class="legend"></div>
+          <div class="timebar">
+            <div class="timebar__header">
+              <span class="timebar__label">Selected period</span>
+              <strong id="period" class="timebar__value">Q1 2024</strong>
+            </div>
+            <div class="timebar__controls">
+              <input id="timeline" class="timebar__input" type="range" min="0" value="0" step="1" aria-label="Select quarter">
+              <div id="ticks" class="timebar__ticks"></div>
+            </div>
+          </div>
+          <p class="source">Source: AI chip component cost shares (Epoch AI)</p>
+        </div>
+        <figure class="chart-stage">
+          <svg id="waffle" viewBox="0 0 640 480" role="img" aria-label="Percentage waffle chart of AI chip component cost shares"></svg>
+        </figure>
+      </section>
+
+      <!-- Screen 4: Chapter 2 · Large-scale AI systems -->
+      <section class="screen" id="ai-systems" data-chart="bars" data-chapter="2" data-chapter-title="Who builds it">
+        <div class="screen__text">
+          <p class="kicker">2 · Who builds it</p>
+          <h2>The United States and China account for over 80% of large-scale AI systems</h2>
+          <p class="lede">Top 10 countries by cumulative number of notable large-scale AI systems. Pick a year to see how the ranking shifts over time.</p>
+          <div class="timebar">
+            <div class="timebar__header">
+              <span class="timebar__label">Selected year</span>
+              <strong id="bar-year" class="timebar__value">2025</strong>
+            </div>
+            <div class="timebar__controls">
+              <input id="bar-year-slider" class="timebar__input" type="range" step="1" aria-label="Select year">
+              <div id="bar-ticks" class="timebar__ticks"></div>
+            </div>
+          </div>
+          <p class="source">Source: Cumulative large-scale AI systems by country (Our World in Data). Multi-country collaborations are counted once per participating country.</p>
+        </div>
+        <figure class="chart-stage">
+          <svg id="bar-chart" viewBox="0 0 640 480" role="img" aria-label="Horizontal bar chart: cumulative number of large-scale AI systems by country (Top 10), for the selected year"></svg>
+        </figure>
+      </section>
+
+      <!-- Screen 5: Chapter 3 · AI job postings -->
+      <section class="screen screen--flip" id="job-postings" data-chart="heatmap" data-chapter="3" data-chapter-title="What it means for work">
+        <div class="screen__text">
+          <p class="kicker">3 · What it means for work</p>
+          <h2>More job postings ask for AI skills in every country in the data, up to 4.7% in Singapore</h2>
+          <p class="lede">Share of all job postings requiring AI skills across the top 12 countries by latest value. Hover a cell to highlight its row and year.</p>
+          <button id="hm-expand" class="btn" type="button" aria-haspopup="dialog">See all countries &#8599;</button>
+          <p class="source">Source: Share of AI job postings (Our World in Data)</p>
+        </div>
+        <figure class="chart-stage">
+          <svg id="heatmap" viewBox="0 0 640 480" role="img" aria-label="Heatmap of AI job postings by country and year"></svg>
+        </figure>
+      </section>
+
+      <!-- Screen 6: Chapter 3 · Employment rate -->
+      <section class="screen" id="employment" data-chart="grouped" data-chapter="3" data-chapter-title="What it means for work">
+        <div class="screen__text">
+          <p class="kicker">3 · What it means for work</p>
+          <h2>Since 2022, employment rates have moved by less than two points in the ten highest-ranked countries</h2>
+          <p class="lede">Employment-to-population ratio in 2020, 2022 and 2025 for the 10 countries with the highest rate in 2025.</p>
+          <div id="emp-legend" class="legend"></div>
+          <button id="emp-expand" class="btn" type="button" aria-haspopup="dialog">See all countries &#8599;</button>
+          <p class="source">Source: Employment-to-population ratio (Our World in Data)</p>
+        </div>
+        <figure class="chart-stage">
+          <svg id="emp-chart-small" viewBox="0 0 640 480" role="img" aria-label="Grouped bar chart: employment rate of the 10 countries with the highest rate, 2020, 2022 and 2025"></svg>
+        </figure>
+      </section>
+
+    </main>
+
+    <aside id="assignments-sidebar"></aside>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <!-- Vendor & datasets -->
+  <script src="lib/d3.v3.min.js"></script>
+  <script src="data/processed/chip-costs.js"></script>
+  <script src="data/processed/employment_rate.js"></script>
+  <script src="data/processed/ai_job_postings.js"></script>
+
+  <!-- Shared helpers -->
+  <script src="js/palette.js"></script>
+  <script src="js/chart-stage.js"></script>
+  <script src="js/tooltip.js"></script>
+  <script src="js/overlay.js"></script>
+
+  <!-- Charts -->
+  <script src="js/assignment/waffle.js"></script>
+  <script src="js/assignment/grouped.js"></script>
+  <script src="js/assignment/heatmap.js"></script>
+  <script src="js/assignment/bars.js"></script>
+  <script src="js/assignment/stacked.js"></script>
+  <script src="js/chart-fonts.js"></script>
+
+  <!-- Site layout & story navigation -->
+  <script src="js/site-config.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/island.js"></script>
+  <script src="js/assignment/story.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+/* ==========================================================================
+   Chart – Grouped bars (gb-)
+   Styles for the employment rate grouped bar chart.
+   ========================================================================== */
+
+.gb-label {
+  fill: var(--ink);
+  font: 600 calc(var(--fs-chart-label) / var(--k, 1)) var(--font-heading);
+}
+
+.gb-val {
+  fill: var(--ink);
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.gb-bar {
+  stroke: var(--ink);
+  stroke-width: var(--chart-stroke);
+  vector-effect: non-scaling-stroke;
+}
