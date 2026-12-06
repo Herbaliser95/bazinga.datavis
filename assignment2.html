@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="has-snap">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Assignment 2: Time Series – Team Mazinga</title>
-  <meta name="description" content="Assignment 2: Time Series – Team Mazinga.">
+  <title>Assignment 2: Time Series &amp; Distributions – Team Mazinga</title>
+  <meta name="description" content="Cheaper memory, uneven money and waves of attention: AI over time and across companies.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -12,9 +12,16 @@
   <link rel="stylesheet" href="css/00-tokens.css">
   <link rel="stylesheet" href="css/01-base.css">
   <link rel="stylesheet" href="css/02-layout.css">
+  <link rel="stylesheet" href="css/03-screen.css">
+  <link rel="stylesheet" href="css/04-controls.css">
+  <link rel="stylesheet" href="css/05-legend.css">
+  <link rel="stylesheet" href="css/06-tooltip.css">
+  <link rel="stylesheet" href="css/08-charts-shared.css">
   <link rel="stylesheet" href="css/09-site-header.css">
   <link rel="stylesheet" href="css/10-site-footer.css">
   <link rel="stylesheet" href="css/11-assignments-layout.css">
+  <link rel="stylesheet" href="css/14-story.css">
+  <link rel="stylesheet" href="css/charts/time-dist.css">
 </head>
 <body data-section="assignments" data-page="2">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -22,10 +29,65 @@
 
   <div class="assignments-shell">
     <main id="main-content" class="assignments-content">
-      <header class="assignments-header">
-        <span class="assignments-header__kicker">Assignment 2</span>
-        <h1>Time Series</h1>
-      </header>
+
+      <!-- Screen 1: Intro -->
+      <section class="screen screen--intro" id="intro" data-chapter="0" data-chapter-title="Introduction">
+        <div class="intro-box">
+          <p class="kicker">Assignment 2 · Time Series &amp; Distributions</p>
+          <h1>Cheap memory, uneven money, waves of attention</h1>
+          <p class="subtitle">How the cost of computer memory changed over seventy years, how unevenly money is spread across AI labs, and how public attention moves from one AI tool to the next.</p>
+          <p>Assignment 1 showed that memory now makes up most of an AI chip's component cost. This chapter steps back in time and asks three questions. How fast did memory get cheaper, and is it still getting cheaper at the same pace? How much do the revenues and valuations reported for AI labs vary, between labs and for the same lab? And when did people actually start searching for each AI tool?</p>
+          <p>The first chart follows one variable through time, the second shows distributions, and the third combines both: one distribution of search interest per tool, laid out along the same time axis.</p>
+          <a class="btn btn--hero" href="#memory">Start the chapter</a>
+        </div>
+      </section>
+
+      <!-- Screen 2: Line chart · memory prices -->
+      <section class="screen" id="memory" data-chart="memory" data-chapter="1" data-chapter-title="Memory over time">
+        <div class="screen__text">
+          <p class="kicker">1 · Memory over time</p>
+          <h2>A terabyte of RAM costs over a trillion times less than in 1957, but in the last decade its price fell less than fourfold</h2>
+          <p class="lede">Price of one terabyte of memory and storage, adjusted to 2020 US dollars, on a logarithmic scale: each gridline is a thousandfold change. RAM fell about 440 times between 1993 and 2003, 26 times between 2003 and 2013, and only 3.7 times between 2013 and 2023. Hover to read every technology's price in a given year.</p>
+          <p class="source">Source: Our World in Data, historical price of computer memory and storage, based on John C. McCallum (2023) and US Bureau of Labor Statistics CPI. Series ends in 2023.</p>
+        </div>
+        <figure class="chart-stage">
+          <svg id="memory-chart" viewBox="0 0 640 480" role="img" aria-label="Line chart on a log scale: price per terabyte of RAM, disk drives, flash and SSDs, 1956 to 2023, in 2020 US dollars"></svg>
+        </figure>
+      </section>
+
+      <!-- Screen 3: Box plot · AI lab revenue / valuation -->
+      <section class="screen screen--flip" id="lab-money" data-chart="boxplot" data-chapter="2" data-chapter-title="Money across labs">
+        <div class="screen__text">
+          <p class="kicker">2 · Money across labs</p>
+          <h2>Reported revenue for OpenAI and Anthropic centres on $5–7 billion, at least seven times the median of any other lab</h2>
+          <p class="lede">Every annualized revenue or valuation figure reported for each lab, on a logarithmic scale. A box covers the middle half of a lab's figures and the thick line marks the median; labs with fewer than five figures are shown as points only. Switch between the two variables to compare them.</p>
+          <div class="box-controls">
+            <div id="box-tabs" class="tabs" role="group" aria-label="Variable">
+              <button type="button" data-metric="revenue" class="is-active" aria-pressed="true">Annualized revenue</button>
+              <button type="button" data-metric="valuation" aria-pressed="false">Valuation</button>
+            </div>
+            <div id="box-legend" class="legend" aria-label="Headquarters region"></div>
+          </div>
+          <p class="source">Source: team-compiled dataset of reported AI company figures (ai-companies-budget.csv). Figures are reported at different dates, so each box shows how far a lab's numbers spread over its history, not at one moment. Google and Meta report no separate AI revenue or valuation.</p>
+        </div>
+        <figure class="chart-stage">
+          <svg id="box-chart" viewBox="0 0 640 480" role="img" aria-label="Box plot with points: distribution of reported annualized revenue or valuation for each AI lab, log scale"></svg>
+        </figure>
+      </section>
+
+      <!-- Screen 4: Ridgeline · search interest -->
+      <section class="screen" id="search-waves" data-chart="ridgeline" data-chapter="3" data-chapter-title="Attention over time">
+        <div class="screen__text">
+          <p class="kicker kicker--lavender">3 · Attention over time</p>
+          <h2>Each AI tool gets its own wave: Midjourney peaked in March 2023, DeepSeek in a single week of January 2025, and Claude is peaking now</h2>
+          <p class="lede">Weekly worldwide Google search interest from November 2022 to November 2026. Each term was queried separately, so every ridge is scaled to its own busiest week (= 100): the chart compares the timing and shape of attention, not its size. Ridges are ordered by peak date. Hover to read every tool's interest in a given week.</p>
+          <p class="source">Source: Google Trends, web search, worldwide, retrieved 6 December 2026. Some terms also have non-AI meanings (Gemini, Claude, Copilot), which adds a small baseline.</p>
+        </div>
+        <figure class="chart-stage">
+          <svg id="ridgeline-chart" viewBox="0 0 640 480" role="img" aria-label="Ridgeline plot of weekly Google search interest for eight AI tools, 2022 to 2026, each scaled to its own peak"></svg>
+        </figure>
+      </section>
+
     </main>
 
     <aside id="assignments-sidebar"></aside>
@@ -33,8 +95,27 @@
 
   <div id="site-footer"></div>
 
+  <!-- Vendor & datasets -->
+  <script src="lib/d3.v3.min.js"></script>
+  <script src="data/processed/memory-prices.js"></script>
+  <script src="data/processed/ai-companies-budget.js"></script>
+  <script src="data/processed/ai-search-trends.js"></script>
+
+  <!-- Shared helpers -->
+  <script src="js/palette.js"></script>
+  <script src="js/chart-stage.js"></script>
+  <script src="js/tooltip.js"></script>
+
+  <!-- Charts -->
+  <script src="js/assignment/memory-line.js"></script>
+  <script src="js/assignment/boxplot.js"></script>
+  <script src="js/assignment/ridgeline.js"></script>
+  <script src="js/chart-fonts.js"></script>
+
+  <!-- Site layout & story navigation -->
   <script src="js/site-config.js"></script>
   <script src="js/layout.js"></script>
   <script src="js/island.js"></script>
+  <script src="js/assignment/story.js"></script>
 </body>
 </html>

@@ -69,6 +69,30 @@
   color: var(--ink);
 }
 
+.res-links summary {
+  display: inline-block;
+  padding: 5px 8px;
+  border: var(--border-thin);
+  background: var(--surface);
+  color: var(--ink);
+  font: 700 .84rem var(--font-heading);
+  cursor: pointer;
+}
+
+.res-links summary:hover,
+.res-links summary:focus-visible {
+  background: var(--pop-yellow);
+}
+
+.res-links ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.res-links li + li {
+  margin-top: 4px;
+}
+
 .res-list {
   list-style: none;
   margin: 0;
