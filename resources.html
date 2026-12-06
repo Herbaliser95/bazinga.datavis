@@ -88,6 +88,29 @@
               <td>Cumulative count of notable large-scale AI models per country (Our World in Data).</td>
               <td><a href="https://ourworldindata.org/grapher/cumulative-number-of-large-scale-ai-systems-by-country?tab=discrete-bar" target="_blank" rel="noopener">ourworldindata.org/grapher/cumulative-number-of-large-scale-ai-systems-by-country</a></td>
             </tr>
+            <tr>
+              <td><strong>Search interest for AI tools</strong></td>
+              <td>Weekly search interest for AI tools, normalized to 0–100 (Google Trends).</td>
+              <td>
+                <details class="res-links">
+                  <summary>Explore Google Trends links</summary>
+                  <ul>
+                    <li><a href="https://trends.google.com/trends/explore?date=2022-11-01%202026-11-30&amp;q=ChatGPT&amp;hl=en" target="_blank" rel="noopener">ChatGPT</a></li> 
+                    <li><a href="https://trends.google.com/trends/explore?date=2022-11-01%202026-11-30&amp;q=Gemini&amp;hl=en" target="_blank" rel="noopener">Gemini</a></li>
+                    <li><a href="https://trends.google.com/trends/explore?date=2022-11-01%202026-11-30&amp;q=Claude&amp;hl=en" target="_blank" rel="noopener">Claude</a></li>
+                    <li><a href="https://trends.google.com/trends/explore?date=2022-11-01%202026-11-30&amp;q=Microsoft%20Copilot&amp;hl=en" target="_blank" rel="noopener">Microsoft Copilot</a></li>
+                    <li><a href="https://trends.google.com/trends/explore?date=2022-11-01%202026-11-30&amp;q=DeepSeek&amp;hl=en" target="_blank" rel="noopener">DeepSeek</a></li>
+                    <li><a href="https://trends.google.com/trends/explore?date=2022-11-01%202026-11-30&amp;q=Perplexity&amp;hl=en" target="_blank" rel="noopener">Perplexity</a></li>
+                    <li><a href="https://trends.google.com/trends/explore?date=2022-11-01%202026-11-30&amp;q=Grok&amp;hl=en" target="_blank" rel="noopener">Grok</a></li>
+                    <li><a href="https://trends.google.com/trends/explore?date=2022-11-01%202026-11-30&amp;q=Midjourney&amp;hl=en" target="_blank" rel="noopener">Midjourney</a></li>
+                  </ul>
+                </details>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Historical price of computer memory and storage</strong></td>
+              <td>Price per terabyte of RAM, disk drives, flash and SSDs, 1956 to 2023 (Our World in Data).</td>
+              <td><a href="https://ourworldindata.org/grapher/historical-cost-of-computer-memory-and-storage" target="_blank" rel="noopener">ourworldindata.org/grapher/historical-price-of-computer-memory-and-storage</a></td>
           </tbody>
         </table>
       </div>
@@ -115,6 +138,9 @@
             <tr><td><code>cost-of-living.csv</code></td><td>253 KB</td><td><a href="data/csv/cost-of-living.csv" download>Download CSV</a></td></tr>
             <tr><td><code>employment_rate.csv</code></td><td>184 KB</td><td><a href="data/csv/employment_rate.csv" download>Download CSV</a></td></tr>
             <tr><td><code>large-scale-ai-per-country.csv</code></td><td>3 KB</td><td><a href="data/csv/large-scale-ai-per-country.csv" download>Download CSV</a></td></tr>
+            <tr><td><code>ai-search-trends.csv</code></td><td>7 KB</td><td><a href="data/csv/ai-search-trends.csv" download>Download CSV</a></td></tr>
+            <tr><td><code>memory-storage-prices.csv</code></td><td>4 KB</td><td><a href="data/csv/memory-storage-prices.csv" download>Download CSV</a></td></tr>
+
           </tbody>
         </table>
       </div>
@@ -150,6 +176,14 @@
             <tr>
               <td><code>data/csv/python/rare_earth.py</code></td>
               <td>Merges spatial and non-spatial REE tables, deduplicates records and exports <code>data/processed/rare_earth/*.js</code>.</td>
+            </tr>
+            <tr>
+              <td><code>data/csv/python/memory.py</code></td>
+              <td>Generates <code>data/processed/memory-prices.js</code> with memory and storage prices over time.</td>
+            </tr>
+            <tr>
+              <td><code>data/csv/python/ai_trends.py</code></td>
+              <td>Generates <code>data/processed/ai-search-trends.js</code> with weekly search interest for AI tools.</td>
             </tr>
           </tbody>
         </table>

@@ -1,0 +1,163 @@
+/* ==========================================================================
+   Charts – Assignment 2: memory price line (ml-), AI lab box plot (bx-),
+   search-interest ridgeline (rl-).
+   ========================================================================== */
+
+/* --- Line chart: memory & storage prices --- */
+.ml-line {
+  fill: none;
+  stroke-width: 2px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  opacity: .85;
+}
+
+.ml-series.is-focus .ml-line {
+  stroke-width: 4px;
+  opacity: 1;
+}
+
+.ml-end {
+  font: 600 calc(var(--fs-chart-small) / var(--k, 1)) var(--font-heading);
+  fill: var(--muted);
+}
+
+.ml-end.is-focus {
+  font-weight: 700;
+  fill: var(--ink);
+}
+
+.ml-axis-title,
+.bx-axis-title,
+.rl-note {
+  font: 400 calc(var(--fs-chart-tiny) / var(--k, 1)) var(--font-mono);
+  fill: var(--muted);
+}
+
+.ml-note circle,
+.ml-dot,
+.rl-peak circle {
+  stroke: var(--ink);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+
+.ml-note circle { fill: var(--pop-coral); }
+
+.ml-note text {
+  font: 700 calc(var(--fs-chart-small) / var(--k, 1)) var(--font-mono);
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.ml-rule,
+.rl-rule {
+  stroke: var(--ink);
+  stroke-width: 1.5px;
+  stroke-dasharray: 4 3;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.ml-dot { pointer-events: none; }
+
+.ml-hit,
+.rl-hit {
+  fill: transparent;
+  cursor: crosshair;
+}
+
+.tooltip .ml-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border: 1.5px solid var(--ink);
+  vertical-align: -1px;
+}
+
+/* --- Box plot: AI lab revenue / valuation --- */
+.bx-label {
+  font: 600 calc(var(--fs-chart-label) / var(--k, 1)) var(--font-heading);
+  fill: var(--ink);
+}
+
+.bx-n {
+  font: 400 calc(var(--fs-chart-tiny) / var(--k, 1)) var(--font-mono);
+  fill: var(--muted);
+}
+
+.bx-box {
+  stroke: var(--ink);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+
+.bx-median {
+  stroke: var(--ink);
+  stroke-width: 4px;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.bx-whisker,
+.bx-cap {
+  stroke: var(--ink);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.bx-dot {
+  stroke: var(--ink);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+  fill-opacity: .9;
+  cursor: pointer;
+}
+
+.bx-dot.is-hot {
+  stroke-width: 3px;
+}
+
+.box-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+/* --- Ridgeline: search interest --- */
+.rl-area {
+  stroke: var(--ink);
+  stroke-width: 1.5px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  fill-opacity: .92;
+}
+
+.rl-base {
+  stroke: var(--ink);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.rl-label {
+  font: 700 calc(var(--fs-chart-label) / var(--k, 1)) var(--font-heading);
+  fill: var(--ink);
+}
+
+.rl-peak circle { fill: var(--ink); }
+
+.rl-peak text {
+  font: 700 calc(var(--fs-chart-tiny) / var(--k, 1)) var(--font-mono);
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.screen[data-chapter="3"] .kicker--lavender { background: var(--pop-lavender); }
