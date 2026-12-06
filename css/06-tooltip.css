@@ -13,6 +13,7 @@
   color: var(--ink);
   border: var(--border);
   box-shadow: var(--shadow);
+  max-width: min(280px, calc(100vw - 24px));
   padding: 8px 12px;
   font: 500 var(--fs-tooltip)/1.35 var(--font-heading);
 }

@@ -115,6 +115,7 @@
   function drawHeatmap(svg, rows, o) {
     var id = ++uid;
     svg.selectAll("*").remove();
+    svg.on("mouseleave", tip.hide);
 
     var W = o.width, left = o.left, top = o.top, right = 8, gap = o.gap || 2;
     var legendH = o.legend ? 56 : 8;

@@ -117,6 +117,7 @@
 
   /* --------------------------------------------------------------- tooltip */
   var tip = createTooltip();
+  svg.on("mouseleave", tip.hide);
 
   function showTip(d) {
     tip.show(
