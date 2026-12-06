@@ -49,6 +49,7 @@
 
   /* --------------------------------------------------------------- tooltip */
   var tip = createTooltip();
+  svg.on("mouseleave", tip.hide);
 
   function showTip(country) {
     tip.show(

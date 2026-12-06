@@ -14,8 +14,15 @@
 
   var colors = ChartPalette.waffle;
   var keys = Object.keys(colors);
+  var descriptions = {
+    Memory: "High-bandwidth memory that stores data close to the processor.",
+    Logic: "The processor silicon that performs the chip's computations.",
+    Packaging: "Materials and processes that connect and enclose chip components.",
+    Auxiliary: "Other supporting components included in the cost estimate."
+  };
   var timeline = d3.select("#timeline").attr("max", chipCosts.length - 1);
   var tip = createTooltip();
+  waffle.on("mouseleave", tip.hide);
 
   /* 10x10 waffle grid centered in 640x480 stage: 41px cells + 4px gap = 446px side */
   var cellSize = 41;
@@ -28,6 +35,11 @@
   var cellKeys = new Array(100);
   var currentRow = chipCosts[0];
   var hoveredKey = null;
+
+  function categoryTooltip(key) {
+    return "<strong>" + key + ": " + currentRow[key].toFixed(2) + "%</strong><br><span>" +
+      descriptions[key] + "</span>";
+  }
 
   function applyCategoryHighlight(activeKey) {
     hoveredKey = activeKey || null;
@@ -50,11 +62,11 @@
       this.parentNode.appendChild(this);
       var k = cellKeys[i];
       applyCategoryHighlight(k);
-      tip.show("<strong>" + k + "</strong> &mdash; " + currentRow[k].toFixed(2) + "%");
+      tip.show(categoryTooltip(k));
     })
     .on("mousemove", function (i) {
       var k = cellKeys[i];
-      tip.show("<strong>" + k + "</strong> &mdash; " + currentRow[k].toFixed(2) + "%");
+      tip.show(categoryTooltip(k));
     })
     .on("mouseout", function () {
       applyCategoryHighlight(null);
@@ -74,8 +86,15 @@
     .selectAll("span").data(keys).enter().append("span")
     .attr("class", "legend__key")
     .attr("tabindex", 0)
-    .on("mouseenter", function (k) { applyCategoryHighlight(k); })
-    .on("mouseleave", function () { applyCategoryHighlight(null); })
+    .on("mouseenter", function (k) {
+      applyCategoryHighlight(k);
+      tip.show(categoryTooltip(k));
+    })
+    .on("mousemove", function (k) { tip.show(categoryTooltip(k)); })
+    .on("mouseleave", function () {
+      applyCategoryHighlight(null);
+      tip.hide();
+    })
     .on("focus", function (k) { applyCategoryHighlight(k); })
     .on("blur", function () { applyCategoryHighlight(null); });
 

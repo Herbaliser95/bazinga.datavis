@@ -122,6 +122,7 @@
   /* ----------------------------------------------------------- the chart */
   function drawGrouped(svg, rows, o) {
     svg.selectAll("*").remove();
+    svg.on("mouseleave", tip.hide);
     var W = o.width, H = o.height, m = o.margin;
     var iw = W - m.left - m.right, ih = H - m.top - m.bottom;
     svg.attr("viewBox", "0 0 " + W + " " + H);
