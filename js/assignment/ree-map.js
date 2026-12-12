@@ -30,8 +30,7 @@
         past:      C("--pop-yellow", "#FFD23F"),
         none:      C("--neutral-mid", "#9A9A9A"),
         unknown:   C("--surface", "#FFFFFF")
-      },
-      radius: { producing: 3.6, past: 3, none: 1.8, unknown: 1.8 }
+      }
     },
     type: {
       field: 2,
@@ -47,8 +46,7 @@
         igneous:     C("--pop-blue", "#74B9FF"),
         weathering:  C("--pop-green", "#88D498"),
         other:       C("--neutral-mid", "#9A9A9A")
-      },
-      radius: null /* same size for every type */
+      }
     }
   };
 
@@ -59,6 +57,14 @@
       name: r[4], country: r[5]
     };
   });
+
+  var countrySiteCounts = {};
+  points.forEach(function (d) {
+    countrySiteCounts[d.country] = (countrySiteCounts[d.country] || 0) + 1;
+  });
+  var countryRadius = d3.scale.sqrt()
+    .domain([1, d3.max(points, function (d) { return countrySiteCounts[d.country]; })])
+    .range([1.2, 4]);
 
   var mode = "status";
   var hidden = {};          /* category key -> true when filtered out */
@@ -245,7 +251,7 @@
     var m = MODES[mode];
     dots
       .style("fill", function (d) { return m.colors[catOf(d)]; })
-      .attr("r", function (d) { return (m.radius ? m.radius[d.status] : 2.4) / Math.sqrt(zoomK); })
+      .attr("r", function (d) { return countryRadius(countrySiteCounts[d.country]) / Math.sqrt(zoomK); })
       .style("display", function (d) { return isVisible(d) ? null : "none"; });
     /* producers on top in status mode */
     if (mode === "status") {
