@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="has-snap">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Assignment 3: assignment3 – Team Mazinga</title>
-  <meta name="description" content="Assignment 3 – Team Mazinga.">
+  <title>Assignment 3: Maps – Team Mazinga</title>
+  <meta name="description" content="Where rare earth elements are found, and where they are actually mined: a world map of 3,114 known sites.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -12,10 +12,16 @@
   <link rel="stylesheet" href="css/00-tokens.css">
   <link rel="stylesheet" href="css/01-base.css">
   <link rel="stylesheet" href="css/02-layout.css">
+  <link rel="stylesheet" href="css/03-screen.css">
+  <link rel="stylesheet" href="css/04-controls.css">
+  <link rel="stylesheet" href="css/05-legend.css">
+  <link rel="stylesheet" href="css/06-tooltip.css">
+  <link rel="stylesheet" href="css/08-charts-shared.css">
   <link rel="stylesheet" href="css/09-site-header.css">
   <link rel="stylesheet" href="css/10-site-footer.css">
   <link rel="stylesheet" href="css/11-assignments-layout.css">
-  <link rel="stylesheet" href="css/12-placeholder.css">
+  <link rel="stylesheet" href="css/14-story.css">
+  <link rel="stylesheet" href="css/charts/map.css">
 </head>
 <body data-section="assignments" data-page="3">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -23,11 +29,44 @@
 
   <div class="assignments-shell">
     <main id="main-content" class="assignments-content">
-      <section class="placeholder-box">
-        <span class="placeholder-box__kicker">Assignment 3</span>
-        <h1>assignment3</h1>
-        <p>Content coming soon.</p>
+
+      <!-- Screen 1: Intro -->
+      <section class="screen screen--intro" id="intro" data-chapter="0" data-chapter-title="Introduction">
+        <div class="intro-box">
+          <p class="kicker">Assignment 3 · Maps</p>
+          <h1>Found everywhere, mined in few places</h1>
+          <p class="subtitle">A world map of 3,114 known rare earth sites, the raw material behind the magnets, lasers and chips that AI hardware depends on.</p>
+          <p>Assignment 1 showed which countries hold rare earth deposits. This chapter puts every known site on the map and asks a simpler question: how many of them are actually mined?</p>
+          <p>The map uses the Equal Earth projection. It keeps every area in its true proportion, so a crowd of dots in Canada is not exaggerated next to one in Africa, as it would be on a Mercator map.</p>
+          <a class="btn btn--hero" href="#ree-world">See the map</a>
+        </div>
       </section>
+
+      <!-- Screen 2: Dot map -->
+      <section class="screen" id="ree-world" data-chart="reemap" data-chapter="1" data-chapter-title="Rare earth map">
+        <div class="screen__text">
+          <p class="kicker">1 · Where rare earths are</p>
+          <h2>Australia has the most known rare earth sites, but China has ten times as many producing ones</h2>
+          <p class="lede">Each dot is one known site. Australia has 466, but only 6 are producing; China has 215, and 59 of them produce, nearly half of the 131 producing sites in the world. Only about one site in ten has ever been mined. Hover a country's bar to light up its sites on the map, click the legend to filter, and drag or use the buttons to zoom.</p>
+          <div class="map-controls">
+            <div id="ree-tabs" class="tabs" role="group" aria-label="Colour dots by">
+              <button type="button" data-mode="status" class="is-active" aria-pressed="true">Production status</button>
+              <button type="button" data-mode="type" aria-pressed="false">Deposit type</button>
+            </div>
+            <div id="ree-legend" class="rm-legend" aria-label="Legend: click to show or hide a category"></div>
+            <div class="tabs rm-zoom-btns" role="group" aria-label="Map zoom">
+              <button type="button" id="ree-zoom-in" aria-label="Zoom in">+</button>
+              <button type="button" id="ree-zoom-out" aria-label="Zoom out">−</button>
+              <button type="button" id="ree-zoom-reset">Reset</button>
+            </div>
+          </div>
+          <p class="source">Source: USGS, Global rare earth element occurrence database. Status as recorded by USGS; "producing" includes by-product producers. Counts are sites, not tonnes. Projection: Equal Earth. Country outlines: Natural Earth via world-atlas.</p>
+        </div>
+        <figure class="chart-stage">
+          <svg id="ree-map" viewBox="0 0 640 480" role="img" aria-label="World map on the Equal Earth projection with one dot for each of 3,114 rare earth sites, coloured by production status, above a bar chart of the ten countries with the most sites"></svg>
+        </figure>
+      </section>
+
     </main>
 
     <aside id="assignments-sidebar"></aside>
@@ -35,8 +74,23 @@
 
   <div id="site-footer"></div>
 
+  <!-- Vendor & datasets -->
+  <script src="lib/d3.v3.min.js"></script>
+  <script src="data/processed/rare_earth/ree_points.js"></script>
+
+  <!-- Shared helpers -->
+  <script src="js/palette.js"></script>
+  <script src="js/chart-stage.js"></script>
+  <script src="js/tooltip.js"></script>
+
+  <!-- Charts -->
+  <script src="js/assignment/ree-map.js"></script>
+  <script src="js/chart-fonts.js"></script>
+
+  <!-- Site layout & story navigation -->
   <script src="js/site-config.js"></script>
   <script src="js/layout.js"></script>
   <script src="js/island.js"></script>
+  <script src="js/assignment/story.js"></script>
 </body>
 </html>
