@@ -11,7 +11,7 @@ window.SITE = {
   assignments: [
     { n: 1, title: "Comparing Categories", href: "assignment1.html" },
     { n: 2, title: "Time Series",          href: "assignment2.html" },
-    { n: 3, title: "assignment3",          href: "assignment3.html" },
+    { n: 3, title: "Maps",                 href: "assignment3.html" },
     { n: 4, title: "assignment4",          href: "assignment4.html" },
     { n: 5, title: "assignment5",          href: "assignment5.html" }
   ],

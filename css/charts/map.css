@@ -1,0 +1,124 @@
+/* ==========================================================================
+   Charts – Assignment 3: rare earth dot map (rm-).
+   ========================================================================== */
+
+.rm-bg { fill: var(--bg); }
+
+.rm-frame { cursor: grab; }
+.rm-frame:active { cursor: grabbing; }
+
+.rm-sphere {
+  fill: #EEF6FF;
+  stroke: var(--ink);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+
+.rm-graticule {
+  fill: none;
+  stroke: var(--ink);
+  stroke-opacity: .12;
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.rm-country {
+  fill: var(--neutral-light);
+  stroke: var(--surface);
+  stroke-width: .8px;
+  vector-effect: non-scaling-stroke;
+}
+
+.rm-dot {
+  stroke: var(--ink);
+  stroke-width: .7px;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+  transition: opacity .15s ease;
+}
+
+.rm-dot.is-hot { stroke-width: 2.5px; }
+.rm-dot.is-dim { opacity: .12; }
+.rm-dot.is-focus { stroke-width: 1.5px; }
+
+.rm-divider {
+  stroke: var(--ink);
+  stroke-width: 2px;
+}
+
+.rm-status {
+  font: 400 calc(var(--fs-chart-small) / var(--k, 1)) var(--font-mono);
+  fill: var(--muted);
+}
+
+.rm-bar-title {
+  font: 400 calc(var(--fs-chart-tiny) / var(--k, 1)) var(--font-mono);
+  fill: var(--muted);
+}
+
+.rm-col-hit {
+  fill: transparent;
+  cursor: pointer;
+}
+
+.rm-seg {
+  stroke: var(--ink);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.rm-col { transition: opacity .15s ease; }
+.rm-col.is-dim { opacity: .3; }
+
+.rm-col-label {
+  font: 600 calc(var(--fs-chart-tiny) / var(--k, 1)) var(--font-heading);
+  fill: var(--ink);
+}
+
+.rm-col-total {
+  font: 700 calc(var(--fs-chart-tiny) / var(--k, 1)) var(--font-mono);
+  fill: var(--ink);
+}
+
+.rm-col.is-selected .rm-col-label,
+.rm-col.is-selected .rm-col-total { fill: var(--pop-coral); }
+
+/* --- Controls in the text column --- */
+.map-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.rm-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+
+.rm-legend-item {
+  font: inherit;
+  font-size: .9rem;
+  background: none;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.rm-legend-item:hover { border-color: var(--ink); }
+.rm-legend-item.is-off { opacity: .35; text-decoration: line-through; }
+
+.rm-legend-n {
+  font-family: var(--font-mono);
+  font-size: .8em;
+  color: var(--muted);
+}
+
+.rm-zoom-btns {
+  display: flex;
+  gap: 6px;
+}
+
+.rm-zoom-btns button {
+  min-width: 2.2rem;
+}
