@@ -111,7 +111,37 @@
               <td><strong>Historical price of computer memory and storage</strong></td>
               <td>Price per terabyte of RAM, disk drives, flash and SSDs, 1956 to 2023 (Our World in Data).</td>
               <td><a href="https://ourworldindata.org/grapher/historical-cost-of-computer-memory-and-storage" target="_blank" rel="noopener">ourworldindata.org/grapher/historical-price-of-computer-memory-and-storage</a></td>
-          </tbody>
+                      <tr>
+              <td><strong>PCAST appointments</strong></td>
+              <td>Members of the advisory council, March 2026 (White House).</td>
+              <td><a href="https://www.whitehouse.gov/releases/2026/03/president-trump-announces-appointments-to-presidents-council-of-advisors-on-science-and-technology/" target="_blank" rel="noopener">whitehouse.gov</a></td>
+            </tr>
+            <tr>
+              <td><strong>Tech money and presidential projects</strong></td>
+              <td>Corporate donations and settlements (CREW).</td>
+              <td><a href="https://citizensforethics.org/reports-investigations/crew-reports/the-21-corporations-that-have-played-most-by-trumps-corrupt-rules-dumping-over-176-million-into-his-vanity-projects" target="_blank" rel="noopener">citizensforethics.org</a></td>
+            </tr>
+            <tr>
+              <td><strong>AI super PACs</strong></td>
+              <td>Funding of AI political groups, 2026 (Reuters).</td>
+              <td><a href="https://news.lee.net/the-new-kingmakers-crypto-ai-and-betting-firms-fuel-record-spending-on-the-2026-midterms/article_405b659b-113b-541f-860c-2e1049535aa1.html" target="_blank" rel="noopener">news.lee.net</a></td>
+            </tr>
+            <tr>
+              <td><strong>Corporate super PAC contributions</strong></td>
+              <td>Contributions by sector, 2026 cycle (Public Citizen).</td>
+              <td><a href="https://www.citizen.org/article/corporate-supremacist-super-pacs-500-million-midterm-crypto-ai-sports-betting/" target="_blank" rel="noopener">citizen.org</a></td>
+            </tr>
+            <tr>
+              <td><strong>Ballroom donors</strong></td>
+              <td>White House ballroom donor reporting (CNBC).</td>
+              <td><a href="https://www.cnbc.com/2026/10/15/trump-ballroom-nvidia-cisco-donations.html" target="_blank" rel="noopener">cnbc.com</a></td>
+            </tr>
+            <tr>
+              <td><strong>Inauguration and ballroom donors</strong></td>
+              <td>Donor overview (AP).</td>
+              <td><a href="https://www.stalbertgazette.com/environment-news/these-are-the-37-donors-helping-pay-for-trumps-300-million-white-house-ballroom-11480411" target="_blank" rel="noopener">stalbertgazette.com</a></td>
+            </tr>
+</tbody>
         </table>
       </div>
     </section>
@@ -141,7 +171,9 @@
             <tr><td><code>ai-search-trends.csv</code></td><td>7 KB</td><td><a href="data/csv/ai-search-trends.csv" download>Download CSV</a></td></tr>
             <tr><td><code>memory-storage-prices.csv</code></td><td>4 KB</td><td><a href="data/csv/memory-storage-prices.csv" download>Download CSV</a></td></tr>
 
-          </tbody>
+                      <tr><td><code>political_nodes.csv</code></td><td>1 KB</td><td><a href="data/csv/political_nodes.csv" download>Download CSV</a></td></tr>
+            <tr><td><code>political_edges.csv</code></td><td>8 KB</td><td><a href="data/csv/political_edges.csv" download>Download CSV</a></td></tr>
+</tbody>
         </table>
       </div>
     </section>
@@ -189,7 +221,15 @@
               <td><code>data/csv/python/ree_map.py</code></td>
               <td>Generates <code>data/processed/rare_earth/ree_points.js</code> with one point per REE site (coordinates, deposit type, production status).</td>
             </tr>
-          </tbody>
+                      <tr>
+              <td><code>data/csv/python/ree_bipartite.py</code></td>
+              <td>Generates <code>data/processed/networks/ree_bipartite.js</code>.</td>
+            </tr>
+            <tr>
+              <td><code>data/csv/python/political_network.py</code></td>
+              <td>Generates <code>data/processed/networks/political_network.js</code>.</td>
+            </tr>
+</tbody>
         </table>
       </div>
     </section>

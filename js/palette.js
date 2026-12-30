@@ -67,6 +67,20 @@
       "2020": cssVar("--pop-yellow", "#FFD23F"),
       "2022": cssVar("--pop-blue", "#74B9FF"),
       "2025": cssVar("--pop-coral", "#FF6B6B")
+    },
+
+    /* Networks: rare earth bipartite graph */
+    network: {
+      countries: [
+        cssVar("--pop-blue", "#74B9FF"),
+        cssVar("--pop-coral", "#FF6B6B"),
+        cssVar("--pop-green", "#88D498"),
+        cssVar("--pop-orange", "#FFA552"),
+        cssVar("--pop-lavender", "#B8A9FA"),
+        cssVar("--neutral-mid", "#B9B4A5")
+      ],
+      producingLink: cssVar("--ink", "#000000"),
+      otherLink:     cssVar("--neutral-mid", "#B9B4A5")
     }
   };
 })(window);

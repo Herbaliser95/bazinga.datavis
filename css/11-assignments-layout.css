@@ -141,7 +141,7 @@
 
 @media (max-width: 1120px) {
   .assignments-shell {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);
     padding-top: calc(var(--island-height) + var(--island-gap) * 2 + 12px);
   }

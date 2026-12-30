@@ -1,0 +1,60 @@
+/* Assignment 4: network charts */
+@media (min-width: 1121px) {
+  #ree-network { grid-template-columns: minmax(240px, 310px) minmax(0, 1fr); }
+  #politics { grid-template-columns: minmax(0, 1fr) minmax(240px, 310px); }
+}
+
+.network-link { fill: none; transition: opacity .15s ease; }
+.network-node { cursor: pointer; transition: opacity .15s ease; }
+.network-label {
+  font: 500 calc(var(--fs-chart-tiny) / var(--k, 1)) var(--font-body);
+  fill: var(--ink);
+}
+.network-label--head { font-weight: 700; }
+.network-column {
+  font: 700 calc(var(--fs-chart-tiny) / var(--k, 1)) var(--font-mono);
+  fill: var(--muted);
+  text-transform: uppercase;
+}
+.network-hit { fill: transparent; stroke: none; }
+.is-dimmed { opacity: .1; }
+.is-hidden { display: none; }
+.network-node:focus { outline: none; }
+.network-node:focus-visible .network-label { text-decoration: underline; font-weight: 700; }
+
+.screen .legend { margin-top: var(--space-3); }
+
+.network-filters { display: flex; flex-direction: column; gap: 6px; margin-top: var(--space-3); }
+.network-filters label { display: flex; align-items: center; gap: 8px; font: 700 var(--fs-legend) var(--font-heading); cursor: pointer; }
+.network-filters svg { flex: none; }
+
+.network-sources {
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  border: var(--border-thin);
+  background: var(--surface);
+  font-size: var(--fs-tooltip);
+  max-height: 28svh;
+  overflow: auto;
+}
+.network-sources:empty { display: none; }
+.network-sources ul { margin: 6px 0 0; padding-left: 18px; }
+.network-sources li { margin-bottom: 4px; }
+
+/* Small screens: keep labels readable and scroll the chart, not the page */
+@media (max-width: 700px) {
+  #ree-network .chart-stage, #politics .chart-stage {
+    display: block; width: 100%; aspect-ratio: auto; overflow-x: auto; place-items: start;
+  }
+  #ree-network .chart-stage svg, #politics .chart-stage svg { width: 560px; height: 420px; }
+}
+
+/* keep the chapter squares clear of the text */
+@media (min-width: 1121px) {
+  #ree-network .screen__text { padding-left: 18px; }
+}
+@media (max-width: 1120px) {
+  .assignments-content, #ree-network, #politics { min-width: 0; }
+  #ree-network, #politics { grid-template-columns: minmax(0, 1fr); }
+  #ree-network .chart-stage, #politics .chart-stage { min-width: 0; max-width: 100%; }
+}

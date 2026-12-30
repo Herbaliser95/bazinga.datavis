@@ -78,12 +78,14 @@
 
   var observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
-      if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
+      /* tall sections (mobile) never reach 60%: also accept half a viewport */
+      if (entry.isIntersecting && (entry.intersectionRatio >= 0.6 ||
+          entry.intersectionRect.height >= window.innerHeight * 0.5)) {
         reveal(entry.target);
         activate(entry.target);
       }
     });
-  }, { threshold: [0.6] });
+  }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6] });
 
   sections.forEach(function (sec) { observer.observe(sec); });
 })();

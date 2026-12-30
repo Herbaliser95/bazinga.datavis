@@ -1,42 +1,97 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="has-snap">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Assignment 4: assignment4 – Team Mazinga</title>
-  <meta name="description" content="Assignment 4 – Team Mazinga.">
+  <title>Assignment 4: Networks – Team Mazinga</title>
+  <meta name="description" content="Networks connecting rare earth minerals to companies and big tech to political destinations.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-
+  
   <link rel="stylesheet" href="css/00-tokens.css">
   <link rel="stylesheet" href="css/01-base.css">
   <link rel="stylesheet" href="css/02-layout.css">
+  <link rel="stylesheet" href="css/03-screen.css">
+  <link rel="stylesheet" href="css/04-controls.css">
+  <link rel="stylesheet" href="css/05-legend.css">
+  <link rel="stylesheet" href="css/06-tooltip.css">
+  <link rel="stylesheet" href="css/08-charts-shared.css">
   <link rel="stylesheet" href="css/09-site-header.css">
   <link rel="stylesheet" href="css/10-site-footer.css">
   <link rel="stylesheet" href="css/11-assignments-layout.css">
-  <link rel="stylesheet" href="css/12-placeholder.css">
+  <link rel="stylesheet" href="css/14-story.css">
+  <link rel="stylesheet" href="css/charts/network.css">
 </head>
 <body data-section="assignments" data-page="4">
-  <a class="skip-link" href="#main-content">Skip to content</a>
   <div id="site-header"></div>
 
   <div class="assignments-shell">
     <main id="main-content" class="assignments-content">
-      <section class="placeholder-box">
-        <span class="placeholder-box__kicker">Assignment 4</span>
-        <h1>assignment4</h1>
-        <p>Content coming soon.</p>
+      <section class="screen screen--intro" id="intro"
+               data-chapter="0" data-chapter-title="Introduction">
+        <div class="intro-box">
+          <p class="kicker">Assignment 4 · Networks</p>
+          <h1>From rock to Washington</h1>
+          <p class="lede">Two networks following the chain from rare earth mineral occurrences to documented ties between tech leaders and political destinations.</p>
+          <a class="btn btn--hero" href="#ree-network">See the networks</a>
+        </div>
+      </section>
+
+      <section class="screen" id="ree-network" data-chart="reebipartite"
+               data-chapter="1" data-chapter-title="From rock to company">
+        <div class="screen__text">
+          <p class="kicker">1 · From rock to company</p>
+          <h2>Companies sharing the same rare earth minerals</h2>
+          <p class="lede">A bipartite network linking companies (left) and minerals (right) appearing at the same USGS occurrence site.</p>
+          <div class="tabs" role="group" aria-label="Filter sites">
+            <button type="button" class="tab is-active" data-ree-filter="all">All sites</button>
+            <button type="button" class="tab" data-ree-filter="producing">Producing only</button>
+          </div>
+          <div id="ree-legend" class="legend"></div>
+          <p class="source">Source: USGS Global REE Occurrence Database (occurrences, not supply chains).</p>
+        </div>
+        <figure class="chart-stage">
+          <svg id="ree-bipartite" viewBox="0 0 640 480" role="group" aria-label="Bipartite network of companies and rare earth minerals"></svg>
+        </figure>
+      </section>
+
+      <section class="screen screen--flip" id="politics" data-chart="politics"
+               data-chapter="2" data-chapter-title="Lines to Washington">
+        <div class="screen__text">
+          <p class="kicker">2 · Lines to Washington</p>
+          <h2>The same tech companies and leaders appear around the White House</h2>
+          <p class="lede">Companies and their leaders (left) linked to political destinations (right). Line width grows with the reported amount. Click a name to see the sources.</p>
+          <div class="network-filters" role="group" aria-label="Show relation types">
+            <label><input type="checkbox" data-rel-filter="donation" checked> <svg width="28" height="6" aria-hidden="true"><line x1="0" y1="3" x2="28" y2="3" stroke="var(--ink)" stroke-width="3" stroke-dasharray="0"/></svg> Donation</label>
+            <label><input type="checkbox" data-rel-filter="settlement" checked> <svg width="28" height="6" aria-hidden="true"><line x1="0" y1="3" x2="28" y2="3" stroke="var(--pop-coral)" stroke-width="3" stroke-dasharray="8 4"/></svg> Legal settlement</label>
+            <label><input type="checkbox" data-rel-filter="appointment" checked> <svg width="28" height="6" aria-hidden="true"><line x1="0" y1="3" x2="28" y2="3" stroke="var(--pop-blue)" stroke-width="3" stroke-dasharray="3 3"/></svg> Appointment</label>
+          </div>
+          <div id="politics-sources" class="network-sources" aria-live="polite"></div>
+          <p class="source">A link shows a reported tie, not proof of influence. Hand-picked selection, checked 26 December 2026. Sources: White House, CREW (a watchdog group), AP, CNBC, Reuters, Public Citizen.</p>
+        </div>
+        <figure class="chart-stage">
+          <svg id="politics-network" viewBox="0 0 640 480" role="group" aria-label="Two-column network of tech companies, leaders, and political destinations"></svg>
+        </figure>
       </section>
     </main>
-
     <aside id="assignments-sidebar"></aside>
   </div>
 
   <div id="site-footer"></div>
 
+  <script src="lib/d3.v3.min.js"></script>
+  <script src="data/processed/networks/ree_bipartite.js"></script>
+  <script src="data/processed/networks/political_network.js"></script>
+  <script src="js/palette.js"></script>
+  <script src="js/chart-stage.js"></script>
+  <script src="js/tooltip.js"></script>
+  <script src="js/assignment/ree-bipartite.js"></script>
+  <script src="js/assignment/politics-network.js"></script>
+  <script src="js/chart-fonts.js"></script>
   <script src="js/site-config.js"></script>
   <script src="js/layout.js"></script>
   <script src="js/island.js"></script>
+  <script src="js/assignment/story.js"></script>
 </body>
 </html>

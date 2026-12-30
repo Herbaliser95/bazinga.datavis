@@ -1,0 +1,33 @@
+id,label,type,group
+nvidia,Nvidia,company,
+google,Google,company,
+meta,Meta,company,
+amazon,Amazon,company,
+microsoft,Microsoft,company,
+apple,Apple,company,
+oracle,Oracle,company,
+amd,AMD,company,
+dell_co,Dell,company,
+micron,Micron,company,
+palantir,Palantir,company,
+a16z,Andreessen Horowitz,company,
+openai,OpenAI,company,
+anthropic,Anthropic,company,
+huang,Jensen Huang,person,nvidia
+brin,Sergey Brin,person,google
+zuckerberg,Mark Zuckerberg,person,meta
+cook,Tim Cook,person,apple
+ellison,Larry Ellison,person,oracle
+catz,Safra Catz,person,oracle
+su,Lisa Su,person,amd
+mdell,Michael Dell,person,dell_co
+andreessen,Marc Andreessen,person,a16z
+brockman,Greg Brockman,person,openai
+amodei,Dario Amodei,person,anthropic
+inaugural,Inaugural fund,destination,
+ballroom,White House ballroom,destination,
+library,Presidential library fund,destination,
+pcast,PCAST (advisory council),destination,
+ltf,Leading the Future,destination,
+pfa,Public First Action,destination,
+pfpac,Public First PAC,destination,
